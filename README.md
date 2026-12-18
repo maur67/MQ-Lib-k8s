@@ -97,6 +97,7 @@ CPU and memory `requests` and `limits` are tuned to keep the overall footprint w
 | **Overall Footprint** | Estimated cluster RAM: ~4.0–4.5 GB out of 8 GB \| Image and volume space: ~2.8–3.8 GB. |
 
 Before starting the Docker builds, download the IBM MQ 10.0.0.0 archive for Linux ARM64 into the `~/liberty-mq-ivt` directory and extract `wmq.jakarta.jmsra.ivt.ear`.
+
 **1. Define the working directory**
 ```bash
 mkdir ~/liberty-mq-ivt
