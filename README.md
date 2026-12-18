@@ -97,17 +97,20 @@ CPU and memory `requests` and `limits` are tuned to keep the overall footprint w
 | **Overall Footprint** | Estimated cluster RAM: ~4.0–4.5 GB out of 8 GB \| Image and volume space: ~2.8–3.8 GB. |
 
 Before starting the Docker builds, download the IBM MQ 10.0.0.0 archive for Linux ARM64 into the `~/liberty-mq-ivt` directory and extract `wmq.jakarta.jmsra.ivt.ear`.
-
-**1. Change to the working directory and download the IBM MQ 10.0.0.0 ARM64 archive**
+**1. Define the working directory**
+```bash
+mkdir ~/liberty-mq-ivt
+```
+**2. Change to the working directory and download the IBM MQ 10.0.0.0 ARM64 archive**
 ```bash
 cd ~/liberty-mq-ivt
 curl -LO https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/messaging/mqadv/10.0.0.0-IBM-MQ-Advanced-for-Developers-Non-Install-LinuxARM64.tar.gz --connect-timeout 3600 --retry-delay 1 --keepalive-time 1
 ```
-**2. Verify the paths of the .rar and .ivt.ear files in the archive**
+**3. Verify the paths of the .rar and .ivt.ear files in the archive**
 ```bash
 tar -tzf 10.0.0.0-IBM-MQ-Advanced-for-Developers-Non-Install-LinuxARM64.tar.gz | grep -E "wmq\.jakarta\.jmsra\.(rar|ivt\.ear)" || true
 ```
-**3. Extract wmq.jakarta.jmsra.ivt.ear into the current directory**
+**4. Extract wmq.jakarta.jmsra.ivt.ear into the current directory**
 ```bash
 tar -zxvf ~/liberty-mq-ivt/10.0.0.0-IBM-MQ-Advanced-for-Developers-Non-Install-LinuxARM64.tar.gz --strip-components=3 java/lib/jca/wmq.jakarta.jmsra.ivt.ear
 ```
