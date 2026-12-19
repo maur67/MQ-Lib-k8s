@@ -829,12 +829,12 @@ chmod 664 "$HOME/liberty-mq-ivt/dropins-host/wmq.jakarta.jmsra.ivt.ear"
 
 # 2. Apply manifests in dependency order
 eval $(minikube -p minikube docker-env)
-kubectl apply -f ~/liberty-mq-ivt/k8s/namespace-services.yaml
-kubectl apply -f ~/liberty-mq-ivt/k8s/storage.yaml
-kubectl apply -f ~/liberty-mq-ivt/k8s/config-secrets.yaml
-kubectl apply -f ~/liberty-mq-ivt/k8s/rbac.yaml
-kubectl apply -f ~/liberty-mq-ivt/k8s/network-policies.yaml
-kubectl apply -f ~/liberty-mq-ivt/k8s/workloads.yaml
+kubectl apply -f ~/liberty-mq-ivt/k8s/1-namespace-services.yaml
+kubectl apply -f ~/liberty-mq-ivt/k8s/2-storage.yaml
+kubectl apply -f ~/liberty-mq-ivt/k8s/3-config-secrets.yaml
+kubectl apply -f ~/liberty-mq-ivt/k8s/4-network-policies.yaml
+kubectl apply -f ~/liberty-mq-ivt/k8s/5-rbac.yaml
+kubectl apply -f ~/liberty-mq-ivt/k8s/6-workloads.yaml
 
 # 3. Restart the Deployments and verify rollout completion
 kubectl rollout restart deployment/ibm-mq deployment/liberty-mq-ivt -n middleware-test
